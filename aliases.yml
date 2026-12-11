@@ -1,0 +1,35 @@
+# Alias catalog rendered into aliases.gitconfig by bin/git-aliases.sh.
+version: 1
+target: ~/.config/git/aliases.gitconfig
+aliases:
+  - name: st
+    command: status --short --branch
+    summary: Compact status with the branch header on top.
+  - name: lg
+    command: log --graph --oneline --decorate -20
+    summary: Twenty-commit decorated graph.
+  - name: last
+    command: log -1 --stat
+    summary: Show the most recent commit and the paths it touched.
+  - name: unstage
+    command: restore --staged
+    summary: Drop paths from the index without touching the worktree.
+  - name: amend
+    command: commit --amend --no-edit
+    summary: Fold staged work into the previous commit.
+  - name: branches
+    command: branch --sort=-committerdate --format=%(refname:short) %(committerdate:relative)
+    summary: Branches ordered by recent activity.
+  - name: who
+    command: shortlog -sne --all
+    summary: Commit counts per author across all refs.
+  - name: sweep
+    command: branch --merged main
+    summary: List branches already merged into main.
+guard:
+  force_push: block
+  protected_branches:
+    - main
+    - master
+    - release/*
+  allow_with_lease: true
